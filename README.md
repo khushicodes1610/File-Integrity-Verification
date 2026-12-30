@@ -1,40 +1,58 @@
-\# File Integrity Verification
+# File Integrity Verification
 
+A lightweight **SHA-256 file integrity verification** utility with both a cross-platform **Node.js CLI** (zero external dependencies) and a **Windows PowerShell** helper script.
 
+## Overview
 
-A simple file-integrity verification project using SHA-256 hashing.
+This project calculates a file's SHA-256 cryptographic hash and compares it against a known digest or saved JSON manifest to detect tampering, accidental edits, or missing files.
 
+## Features
 
+- Compute SHA-256 checksums for single or multiple files
+- Timing-safe hash comparison (`crypto.timingSafeEqual`)
+- Generate and verify JSON hash manifests (`OK`, `MODIFIED`, `MISSING`)
+- Windows PowerShell verification script (`scripts/verify-integrity.ps1`)
+- Built-in unit tests (`node --test`) and GitHub Actions CI
 
-\## Overview
+## Usage
 
-This project calculates a file's SHA-256 hash and compares it with a previously recorded hash to detect changes.
+### Node.js CLI
 
+```bash
+# Compute hash
+node src/cli.js hash sample.txt
 
+# Verify against an expected SHA-256 digest
+node src/cli.js check sample.txt <expected-sha256>
 
-\## Tools
+# Create a manifest for multiple files
+node src/cli.js manifest checksums.json sample.txt README.md
 
-\- Windows PowerShell
+# Verify files against a saved manifest
+node src/cli.js verify-manifest checksums.json
+```
 
-\- Git and GitHub
+### Windows PowerShell
 
+```powershell
+.\scripts\verify-integrity.ps1 -FilePath .\sample.txt
+.\scripts\verify-integrity.ps1 -FilePath .\sample.txt -ExpectedHash "<sha256>"
+```
 
+## Running Tests
 
-\## How it works
+```bash
+npm test
+```
 
-1\. Calculate and record the original file's SHA-256 hash.
+## Repository Contents
 
-2\. Modify the file and calculate its hash again.
+- `src/` — SHA-256 hashing, manifest management, and CLI entrypoint
+- `scripts/verify-integrity.ps1` — PowerShell integrity verification script
+- `tests/` — Automated unit tests
+- `sample.txt` — Sample file used for practical verification
+- `project 1_khushi.pdf` — Project report
 
-3\. Compare the hashes. If they differ, the file has changed.
+## License
 
-4\. Restore the original content and verify that the hashes match.
-
-
-
-\## Files
-
-\- sample.txt — sample file used for the practical
-
-\- File\_Integrity\_Verification\_Report.docx — project report
-
+MIT License © 2026 Khushi Gill
