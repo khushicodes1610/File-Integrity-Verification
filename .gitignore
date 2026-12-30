@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Generated manifests (optional)
+*.tmp
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
